@@ -92,6 +92,47 @@ server.on("request", async (req,res) =>{
         return;
     }
 
+    if(method === "POST" && urlBroke === "/login"){
+        const body = await getBody(req);
+        const params = new URLSearchParams(body);
+        const email = params.get("email");
+        const password = params.get ("password");
+
+        const userResult = await pool.query(
+            "SELECT ID FROM users WHERE email = $1 AND password = $2",
+            [email, password]
+        );
+
+        if(userResult.rows.length === 0){
+            res.writeHead(302, {
+                Location: "/login"
+            });
+            res.end();
+            return;
+        }
+
+        const idUser = userResult.rows[0].id;
+        const idSession = crypto.randomBytes(32).toString("hex");
+        const expires = Date.now() + 3600 * 1000;
+
+        await pool.query(
+            "INSERT INTO sessions (id_session, id_user, expires) VALUES ($1, $2, $3)",
+            [idSession, idUser, expires]
+        );
+
+        res.writeHead(302, {
+            "Set-Cookie": `id_session=${idSession}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600`,
+            "Location": "/member",
+        });
+        res.end();
+        return;
+    }
+    
+    if(method === "GET" && urlBroke === "/member"){
+        res.writeHead(200, {"Content-Type": "text/plain"});
+        res.end("Login Berhasil!")
+    }
+
     }catch(err){
         console.error(err);
         res.writeHead(500, { "Content-Type": "text/plain"});
