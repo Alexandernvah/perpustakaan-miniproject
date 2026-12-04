@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("assets/latarbelakang.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.kotak-login {
+  width: 320px;
+  padding: 30px;
+  background-color: rgba(10, 35, 30, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+.logo-box {
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 14px auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.22);
+}
+
+.kotak-login h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.keterangan {
+  font-size: 13px;
+  color: #dddddd;
+  margin-bottom: 24px;
+}
+
+.kotak-login input {
+  width: 100%;
+  padding: 10px 4px;
+  margin-bottom: 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid white;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.kotak-login input::placeholder {
+  color: #cccccc;
+}
+
+.kotak-login button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 20px;
+  background-color: #f0c040;
+  color: #111111;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.kotak-login button:hover {
+  background-color: #e0b030;
+}
