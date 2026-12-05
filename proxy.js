@@ -54,6 +54,11 @@ server.on("request", async (req,res) =>{
         const method = req.method;
         const urlBroke = req.url;
     
+    if(method === "GET" && (urlBroke === "/" || urlBroke === "/beranda" ||urlBroke === "/katalog" || urlBroke === "/beranda.css" || urlBroke === "/katalog.css")){
+        forward (req, res);
+        return;
+    }
+    
     if(method === "GET" && urlBroke === "/login"){
         const filePath = path.resolve(import.meta.dirname, "public", "login.html");
         res.writeHead(200, {
@@ -139,6 +144,27 @@ server.on("request", async (req,res) =>{
         res.end("Server Internal Error!")
     }
 });
+
+function forward(req, res){
+    const sendInfos = http.request({//nerima request, 
+        //trs kirim ke server 1 port 3001
+        port: 3001,
+        //nangkep info yang direquest utk dikirim ke server 1
+        method: req.method,
+        path: req.url,
+        headers: req.headers,
+    });
+    req.pipe(sendInfos);
+
+    sendInfos.on("response", (statusInfos) => {
+        res.writeHead(statusInfos.statusCode, statusInfos.headers);
+        statusInfos.pipe(res);
+    });
+
+   sendInfos.on("error", (err) => {           // ← err diisi Node saat error terjadi
+        console.error("forward gagal:", err.code);
+   });
+}
 
 server.listen(8443, () =>{
     console.log("Server sudah berjalan di https://localhost:8443/login")
