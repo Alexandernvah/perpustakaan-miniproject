@@ -54,7 +54,7 @@ server.on("request", async (req,res) =>{
         const method = req.method;
         const urlBroke = req.url;
     
-    if(method === "GET" && (urlBroke === "/" || urlBroke === "/beranda" ||urlBroke === "/katalog" || urlBroke === "/beranda.css" || urlBroke === "/katalog.css")){
+    if(method === "GET" && (urlBroke === "/" || urlBroke === "/beranda" ||urlBroke === "/katalog" || urlBroke === "/beranda.css" || urlBroke === "/katalog.css" || urlBroke.startsWith("/assets/katalogPictures/"))){
         forward (req, res);
         return;
     }
@@ -161,7 +161,7 @@ function forward(req, res){
         statusInfos.pipe(res);
     });
 
-   sendInfos.on("error", (err) => {           // ← err diisi Node saat error terjadi
+   sendInfos.on("error", (err) => {     
         console.error("forward gagal:", err.code);
    });
 }
