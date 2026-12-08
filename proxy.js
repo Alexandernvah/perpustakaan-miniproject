@@ -176,6 +176,19 @@ server.on("request", async (req,res) =>{
         res.end();
         return;
     }
+
+    const ruteServer1 = [
+        "/",
+        "/beranda",
+        "/katalog",
+        "/beranda.css",
+        "/katalog.css",
+    ];
+
+    if(method === "GET" && (ruteServer1.includes(urlBroke) || urlBroke.startsWith("/assets/katalogPictures/"))){
+        forwardRequest(3001, req, res);
+        return;
+    }
     
     const ruteServer2 = [
         "/member",
