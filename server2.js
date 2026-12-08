@@ -58,6 +58,6 @@ server.on("request", async (req,res) =>{
     }
 });
 
-server.listen(3002, () =>{
+server.listen(3002, "127.0.0.1", () =>{
     console.log("Server 2 untuk member sudah berjalan di http://localhost:3002");
 });

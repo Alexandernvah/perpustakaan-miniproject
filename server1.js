@@ -73,4 +73,4 @@ function sendImage(res, url){
     stream.on("error", () => notFound(res));
 }
 
-server.listen(3001, () => console.log("server1 jalan di :3001"));
+server.listen(3001, "127.0.0.1", () => console.log("server1 jalan di 127.0.0.1:3001"));
